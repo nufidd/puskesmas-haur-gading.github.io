@@ -431,8 +431,6 @@
 <script>
     function updateWaktu() {
         const sekarang = new Date();
-
-        // Format Tanggal Bahasa Indonesia
         const opsiTanggal = { 
             weekday: 'long', 
             day: 'numeric', 
@@ -440,24 +438,20 @@
             year: 'numeric' 
         };
         const tanggalStr = sekarang.toLocaleDateString('id-ID', opsiTanggal);
-
-        // Format Jam, Menit, Detik (WITA)
         const jam = String(sekarang.getHours()).padStart(2, '0');
         const menit = String(sekarang.getMinutes()).padStart(2, '0');
         const detik = String(sekarang.getSeconds()).padStart(2, '0');
 
-        // Tampilkan ke dalam elemen HTML
-        document.getElementById('live-datetime').innerText = `${tanggalStr} | ${jam}:${menit}:${detik} WITA`;
+        const elemDatetime = document.getElementById('live-datetime');
+        if (elemDatetime) {
+            elemDatetime.innerText = `${tanggalStr} | ${jam}:${menit}:${detik} WITA`;
+        }
     }
 
-    // Jalankan fungsi pertama kali
     updateWaktu();
-
-    // Perbarui waktu setiap 1 detik (1000 ms)
     setInterval(updateWaktu, 1000);
 
-<!-- SCRIPT LOGIKA SLIDE BANNER (CAROUSEL) -->
-// 1. CAROUSEL SLIDE LOGIC
+    // 1. CAROUSEL SLIDE LOGIC
     let slideIndex = 0;
     const slides = document.querySelectorAll('.hero-slide');
     const dots = document.querySelectorAll('.dot-slide');
@@ -512,15 +506,6 @@
     }, 5000);
 
     tampilkanSlide(slideIndex);
-
-    // 2. PERBAIKAN ERROR JS LINE 575 (PERIKSAAN ELEMEN NULL)
-    function updateWaktu() {
-        const elemWaktu = document.getElementById('waktuLive'); // ganti dengan ID elemen jam jika ada
-        if (elemWaktu) {
-            const sekarang = new Date();
-            elemWaktu.innerText = sekarang.toLocaleTimeString('id-ID');
-        }
-    }
 </script>
 </body>
 </html>
